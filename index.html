@@ -19,29 +19,37 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
-            overflow-x: hidden;
+            overflow: hidden; /* Biar balon gak bikin scrollbar berantakan */
             position: relative;
         }
-        /* Efek Balon Terbang */
+        /* Efek Balon Terbang - Sudah Diperbaiki */
         .balloon {
             position: absolute;
-            width: 30px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.3);
+            width: 40px;
+            height: 50px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            animation: float Up 6s infinite ease-in-out;
-            bottom: -50px;
+            animation: floatUp 7s infinite linear;
+            bottom: -60px;
             z-index: 1;
+            opacity: 0.8;
+        }
+        .balloon::after {
+            content: "🎈";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
         }
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+            100% { transform: translateY(-120vh) rotate(30deg); opacity: 0; }
         }
         .container {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             padding: 35px 25px;
             border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.25);
             text-align: center;
             max-width: 420px;
             width: 100%;
@@ -108,11 +116,10 @@
         footer {
             margin-top: 25px;
             font-size: 1rem;
-            color: #7209b7;
+            color: white;
             font-weight: bold;
             background: #f72585;
-            color: white;
-            padding: 10px;
+            padding: 10px 20px;
             border-radius: 15px;
             display: inline-block;
         }
@@ -128,11 +135,15 @@
 </head>
 <body>
 
-<!-- Efek Balon -->
-<div class="balloon" style="left: 10%; background: #ff477e; animation-delay: 0s;"></div>
-<div class="balloon" style="left: 30%; background: #7209b7; animation-delay: 2s; animation-duration: 8s;"></div>
-<div class="balloon" style="left: 70%; background: #ffd166; animation-delay: 1s; animation-duration: 7s;"></div>
-<div class="balloon" style="left: 85%; background: #06d6a0; animation-delay: 3s;"></div>
+<!-- Musik Latar Belakang (Muted otomatis di beberapa browser, nanti klik layar langsung bunyi) -->
+<iframe src="https://www.youtube.com/embed/w77Zid4f3g8?autoplay=1&loop=1&playlist=w77Zid4f3g8" allow="autoplay" style="display:none;"></iframe>
+
+<!-- Elemen Balon Terbang -->
+<div class="balloon" style="left: 7%; animation-delay: 0s; animation-duration: 6s;"></div>
+<div class="balloon" style="left: 25%; animation-delay: 2s; animation-duration: 8s;"></div>
+<div class="balloon" style="left: 55%; animation-delay: 1s; animation-duration: 5s;"></div>
+<div class="balloon" style="left: 80%; animation-delay: 4s; animation-duration: 7s;"></div>
+<div class="balloon" style="left: 92%; animation-delay: 1.5s; animation-duration: 9s;"></div>
 
 <div class="container">
     <div class="emoji-header">🥳🎂✨</div>
