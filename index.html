@@ -12,33 +12,26 @@
             font-family: 'Comic Sans MS', 'Chalkboard SE', 'Pinky', sans-serif;
         }
         body {
-            background: linear-gradient(135deg, #ffe5ec, #ffc2d1, #ffb3c6);
-            background-size: 400% 400%;
-            animation: gradientBG 10s ease infinite;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
             color: #4a4a4a;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
-            overflow: hidden;
+            overflow: hidden; /* Biar balon gak bikin scrollbar berantakan */
             position: relative;
         }
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        /* Efek Balon Terbang Glowing */
+        /* Efek Balon Terbang */
         .balloon {
             position: absolute;
-            width: 35px;
-            height: 45px;
+            width: 40px;
+            height: 50px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            animation: floatUp 6s infinite linear;
-            bottom: -70px;
+            animation: floatUp 7s infinite linear;
+            bottom: -60px;
             z-index: 1;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            opacity: 0.8;
         }
         .balloon::after {
             content: "🎈";
@@ -46,140 +39,123 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 2.2rem;
+            font-size: 2rem;
         }
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-125vh) rotate(35deg); opacity: 0; }
+            100% { transform: translateY(-120vh) rotate(30deg); opacity: 0; }
         }
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px 20px;
-            border-radius: 25px;
-            box-shadow: 0 20px 40px rgba(255, 71, 126, 0.3);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.25);
             text-align: center;
-            max-width: 400px;
+            max-width: 420px;
             width: 100%;
-            border: 4px dashed #ff4f79;
+            border: 4px dashed #ff6b8b;
             position: relative;
             z-index: 10;
             animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(5px);
         }
         @keyframes popIn {
-            0% { transform: scale(0.6); opacity: 0; }
+            0% { transform: scale(0.7); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
         h1 {
-            color: #ff3366;
-            font-size: 2.5rem;
-            margin-bottom: 5px;
-            text-shadow: 2px 3px #ffe5ec;
-            animation: pulse 1.5s infinite alternate;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.03); }
+            color: #ff477e;
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px #fff3f5;
         }
         .warning-box {
-            background: linear-gradient(135deg, #ff3366, #ff5c8a);
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
             color: white;
-            padding: 14px;
-            margin: 18px 0;
-            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 20px;
             font-weight: bold;
-            font-size: 1.05rem;
-            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.35);
-            animation: shake 0.4s infinite alternate;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            animation: shake 0.5s infinite alternate;
         }
         @keyframes shake {
-            0% { transform: rotate(-3deg) scale(0.98); }
-            100% { transform: rotate(3deg) scale(1.02); }
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
         }
         .content {
             line-height: 1.6;
             font-size: 1.05rem;
             margin-bottom: 20px;
             text-align: left;
-            background: linear-gradient(to bottom, #fff0f3, #ffe5ec);
+            background: #fff0f3;
             padding: 20px;
-            border-radius: 18px;
-            border: 1px solid #ffb3c6;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+            border-radius: 20px;
+            border: 1px solid #ffccd5;
         }
         .content p {
             margin-bottom: 12px;
         }
-        /* Style Tombol Keren */
-        .btn-gamon {
-            background: linear-gradient(135deg, #ff3366, #ff758f);
+        
+        /* KOTAK TEXT PENGGANTI TOMBOL GAMON */
+        .moveon-box {
+            background: linear-gradient(135deg, #ff758f, #ff8fa3);
             color: white;
-            border: none;
-            padding: 15px 25px;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            cursor: pointer;
+            padding: 15px 20px;
+            font-size: 1.05rem;
+            border-radius: 20px;
             font-weight: bold;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.4);
-            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
+            line-height: 1.5;
+            animation: pulse 1.5s infinite alternate;
         }
-        .btn-gamon:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 25px rgba(255, 51, 102, 0.5);
-            background: linear-gradient(135deg, #e61f50, #ff3366);
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
         }
-        /* Style Tombol Pas Udah Diklik (Sukses Move On) */
-        .btn-gamon.success {
-            background: linear-gradient(135deg, #2ec4b6, #0cb0a3) !important;
-            box-shadow: 0 6px 20px rgba(46, 196, 182, 0.4) !important;
-            transform: scale(0.98);
-            cursor: default;
-        }
+
         footer {
             margin-top: 25px;
             font-size: 1rem;
             color: white;
             font-weight: bold;
-            background: linear-gradient(135deg, #7209b7, #b5179e);
-            padding: 8px 20px;
-            border-radius: 20px;
+            background: #f72585;
+            padding: 10px 20px;
+            border-radius: 15px;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(114, 9, 183, 0.3);
         }
         .emoji-header {
-            font-size: 3.8rem;
-            animation: bounce 0.8s infinite alternate cubic-bezier(0.455, 0.03, 0.515, 0.955);
+            font-size: 3.5rem;
+            animation: bounce 1s infinite alternate;
         }
         @keyframes bounce {
             0% { transform: translateY(0); }
-            100% { transform: translateY(-12px); }
+            100% { transform: translateY(-10px); }
         }
     </style>
 </head>
 <body>
 
-<!-- Musik Backsound YouTube -->
+<!-- Musik Latar Belakang YouTube -->
 <iframe src="https://www.youtube.com/embed/w77Zid4f3g8?autoplay=1&loop=1&playlist=w77Zid4f3g8" allow="autoplay" style="display:none;"></iframe>
 
 <!-- Elemen Balon Terbang -->
-<div class="balloon" style="left: 5%; animation-delay: 0s; animation-duration: 5.5s;"></div>
-<div class="balloon" style="left: 22%; animation-delay: 2.5s; animation-duration: 7.5s;"></div>
-<div class="balloon" style="left: 50%; animation-delay: 1s; animation-duration: 4.8s;"></div>
-<div class="balloon" style="left: 78%; animation-delay: 3.5s; animation-duration: 6.8s;"></div>
-<div class="balloon" style="left: 93%; animation-delay: 1.8s; animation-duration: 8.5s;"></div>
+<div class="balloon" style="left: 7%; animation-delay: 0s; animation-duration: 6s;"></div>
+<div class="balloon" style="left: 25%; animation-delay: 2s; animation-duration: 8s;"></div>
+<div class="balloon" style="left: 55%; animation-delay: 1s; animation-duration: 5s;"></div>
+<div class="balloon" style="left: 80%; animation-delay: 4s; animation-duration: 7s;"></div>
+<div class="balloon" style="left: 92%; animation-delay: 1.5s; animation-duration: 9s;"></div>
 
 <div class="container">
     <div class="emoji-header">🥳🎂✨</div>
     <h1>HBD Assyifa!</h1>
     
-    <!-- Pembukaan -->
+    <!-- Request Pembukaan -->
     <div class="warning-box">
         🛑 STOP GAMON VINO DNG HAIKAL E KTA SOOO MUAK!!! 🛑
     </div>
 
-    <!-- Isi Pesan -->
+    <!-- Request Isi/Pemasukan -->
     <div class="content">
         <p>✨ <b>Selamat Ulang Tahun Nurul Assyifa!</b> ✨</p>
         <p>Semoga makin panjang umur, sehat selalu, makin cantik, dan pokoknya semua doa terbaik buat lo deh! Amin. 🤲</p>
@@ -187,29 +163,16 @@
         <p>Capek banget denger lo galauin cowok yang itu-itu mulu. Kita udah beneran <i>SOOO MUAK!</i> Udah ya, buka lembaran baru, cowok ganteng masih antre di luar sana! 🏎️💨</p>
     </div>
 
-    <!-- Tombol Interaktif -->
-    <button class="btn-gamon" id="moveOnBtn" onclick="percantikGamon()">
-        Klik Kalau Lo Fix Mau Move On! 👋
-    </button>
+    <!-- TEXT PENGGANTI TOMBOL (Langsung muncul & pas dengan tema pink) -->
+    <div class="moveon-box">
+        Pokoknya tahun ini lembaran baru, semangat baru! Janji ya... no galau-galau klub, mari kita bahagia bareng-bareng! 💖✨
+    </div>
 
-    <!-- Nama Pengirim Sesuai Request -->
+    <!-- Request Ending -->
     <footer>
         - patry tuanan baay 🧸
     </footer>
 </div>
 
-<script>
-    function percantikGamon() {
-        // Pop up pesan manis
-        alert('NAH GITU DONG! Janji ya hari ini no galau-galau klub! 💖');
-        
-        // Mengubah tampilan tombol secara interaktif setelah diklik
-        const btn = document.getElementById('moveOnBtn');
-        btn.innerHTML = '🎉 FIX MOVE ON! Mantap Sahabat! ✨';
-        btn.classList.add('success');
-        btn.onclick = null; // Biar gak bisa diklik berkali-kali
-    }
-</script>
-
 </body>
-</html>
+    </html>
