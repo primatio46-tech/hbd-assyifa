@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Assyifa!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Pinky', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Efek Balon Terbang */
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: float Up 6s infinite ease-in-out;
+            bottom: -50px;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 4px dashed #ff6b8b;
+            position: relative;
+            z-index: 10;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px #fff3f5;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            animation: shake 0.5s infinite alternate;
+        }
+        @keyframes shake {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
+        }
+        .content {
+            line-height: 1.6;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            text-align: left;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #ffccd5;
+        }
+        .content p {
+            margin-bottom: 12px;
+        }
+        .btn-gamon {
+            background: linear-gradient(135deg, #ff477e, #ff7096);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 71, 126, 0.4);
+            width: 100%;
+        }
+        .btn-gamon:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ff0055, #ff477e);
+        }
+        footer {
+            margin-top: 25px;
+            font-size: 1rem;
+            color: #7209b7;
+            font-weight: bold;
+            background: #f72585;
+            color: white;
+            padding: 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        .emoji-header {
+            font-size: 3.5rem;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Efek Balon -->
+<div class="balloon" style="left: 10%; background: #ff477e; animation-delay: 0s;"></div>
+<div class="balloon" style="left: 30%; background: #7209b7; animation-delay: 2s; animation-duration: 8s;"></div>
+<div class="balloon" style="left: 70%; background: #ffd166; animation-delay: 1s; animation-duration: 7s;"></div>
+<div class="balloon" style="left: 85%; background: #06d6a0; animation-delay: 3s;"></div>
+
+<div class="container">
+    <div class="emoji-header">🥳🎂✨</div>
+    <h1>HBD Assyifa!</h1>
+    
+    <!-- Request Pembukaan -->
+    <div class="warning-box">
+        🛑 STOP GAMON VINO DNG HAIKAL E KTA SOOO MUAK!!! 🛑
+    </div>
+
+    <!-- Request Isi/Pemasukan -->
+    <div class="content">
+        <p>✨ <b>Selamat Ulang Tahun Nurul Assyifa!</b> ✨</p>
+        <p>Semoga makin panjang umur, sehat selalu, makin cantik, dan pokoknya semua doa terbaik buat lo deh! Amin. 🤲</p>
+        <p><b>TAPIIIII....</b> ada satu syarat utama di umur baru ini: <b>TOLONG MOVE ON YA SAHABATKU SAYANG!</b> 🥰</p>
+        <p>Capek banget denger lo galauin cowok yang itu-itu mulu. Kita udah beneran <i>SOOO MUAK!</i> Udah ya, buka lembaran baru, cowok ganteng masih antre di luar sana! 🏎️💨</p>
+    </div>
+
+    <!-- Tombol Lucu -->
+    <button class="btn-gamon" onclick="alert('NAH GITU DONG! Janji ya hari ini no galau-galau klub! 💖')">
+        Klik Kalau Lo Fix Mau Move On! 👋
+    </button>
+
+    <!-- Request Ending -->
+    <footer>
+        - vinoopy 🧸
+    </footer>
+</div>
+
+</body>
+</html>
